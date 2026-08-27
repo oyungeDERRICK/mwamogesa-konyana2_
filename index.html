@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mwamogesa Konyana Self Help Group</title>
+<link rel="icon" href="data:image/png;base64,__ICON_B64__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1b2a44;
+    --indigo-deep:#111d33;
+    --gold:#c9922a;
+    --gold-light:#e3b45c;
+    --terracotta:#a8492e;
+    --leaf:#1f6b3a;
+    --paper:#f7f1e6;
+    --paper-dim:#efe6d4;
+    --ink:#2a251d;
+    --ink-soft:#635c4f;
+    --line:#ddd1b6;
+    --good:#3f6b4c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 700px at 85% -10%, #24365a 0%, transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, #2a1c16 0%, transparent 55%),
+      var(--indigo-deep);
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:28px 16px 64px;
+  }
+
+  /* ---------- Top nav ---------- */
+  .topnav{
+    width:100%;
+    max-width:760px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .brandmark{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--paper);
+  }
+  .brandmark img.logo-icon{
+    width:42px;height:42px;
+    object-fit:contain;
+    flex-shrink:0;
+    filter:drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+  }
+  .brandmark h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.02em;
+    margin:0;
+    line-height:1.15;
+  }
+  .brandmark span{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    font-weight:600;
+    margin-top:2px;
+  }
+  .nav-links{
+    display:flex;
+    gap:8px;
+  }
+  .nav-links button{
+    background:rgba(247,241,230,0.08);
+    border:1px solid rgba(247,241,230,0.25);
+    color:var(--paper);
+    padding:8px 14px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .nav-links button:hover{background:rgba(247,241,230,0.16);}
+  .nav-links button.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--indigo-deep);
+  }
+
+  .weave{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(
+      120deg,
+      var(--gold) 0 10px,
+      var(--terracotta) 10px 20px,
+      var(--indigo) 20px 30px
+    );
+    border-radius:14px 14px 0 0;
+  }
+
+  /* ---------- Login card ---------- */
+  #loginView.card{
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), 0 2px 0 rgba(255,255,255,0.04) inset;
+  }
+  .card-body{padding:34px 32px 30px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--terracotta);
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0 0 6px;
+    color:var(--indigo);
+  }
+  .card p.sub{
+    margin:0 0 26px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--indigo);
+    margin:0 0 6px;
+    letter-spacing:0.01em;
+  }
+  .field{margin-bottom:18px;}
+  input[type="text"], input[type="password"]{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    background:#fffdf9;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input::placeholder{color:#b3a58a;}
+  input:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,146,42,0.22);
+  }
+  .btn{
+    width:100%;
+    padding:13px 16px;
+    border:none;
+    border-radius:9px;
+    background:var(--indigo);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.01em;
+    cursor:pointer;
+    transition:background .15s, transform .05s;
+    margin-top:6px;
+  }
+  .btn:hover{background:#233a5e;}
+  .btn:active{transform:translateY(1px);}
+  .error-msg{
+    background:#fbeae5;
+    border:1px solid #e6b7a8;
+    color:var(--terracotta);
+    font-size:13.5px;
+    padding:10px 12px;
+    border-radius:8px;
+    margin-bottom:16px;
+    display:none;
+  }
+  .error-msg.show{display:block;}
+  .hint{
+    margin-top:18px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+  .hint button.link{
+    background:none;border:none;padding:0;
+    color:var(--terracotta);font-weight:700;
+    cursor:pointer;text-decoration:underline;
+    font-size:12.5px;font-family:'Inter',sans-serif;
+  }
+
+  /* ---------- Dashboard ---------- */
+  #dashboard{display:none; width:100%; max-width:760px;}
+  .dash-header{
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+    margin-bottom:20px;
+  }
+  .dash-header-body{
+    padding:26px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .dash-header-body h2{
+    font-family:'Fraunces',serif;
+    font-size:23px;
+    margin:2px 0 4px;
+    color:var(--indigo);
+  }
+  .dash-header-body .meta{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .logout-btn{
+    background:none;
+    border:1.5px solid var(--indigo);
+    color:var(--indigo);
+    padding:9px 16px;
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+  }
+  .logout-btn:hover{background:rgba(27,42,68,0.06);}
+
+  .summary-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .stat{
+    background:var(--paper);
+    border-radius:12px;
+    padding:18px 16px;
+    box-shadow:0 16px 30px -18px rgba(0,0,0,0.5);
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    color:var(--indigo);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat .lbl{
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.09em;
+    color:var(--terracotta);
+    font-weight:700;
+    margin-top:4px;
+  }
+
+  .rounds-card, .gov-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .rounds-card h3, .gov-card h3{
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    color:var(--indigo);
+    margin:0;
+    padding:20px 26px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .round-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px 26px;
+    border-bottom:1px solid var(--paper-dim);
+    font-size:14.5px;
+  }
+  .round-item:last-child{border-bottom:none;}
+  .round-item .rname{
+    font-weight:600;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .round-item .rname .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    flex-shrink:0;
+  }
+  .round-item .ramt{
+    font-variant-numeric:tabular-nums;
+    font-weight:700;
+    color:var(--indigo);
+  }
+  .round-item .ramt.pending{
+    color:var(--ink-soft);
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .round-item .ramt.zero{color:var(--terracotta);}
+
+  /* ---------- Governance / Constitution page ---------- */
+  #governanceView{display:none; width:100%; max-width:760px;}
+  .letterhead{
+    background:#ffffff;
+    border-radius:var(--radius) var(--radius) 0 0;
+    padding:22px 26px 16px;
+    text-align:center;
+  }
+  .letterhead img{max-width:100%; height:auto; display:inline-block;}
+  .letterhead .rule{
+    height:3px;width:70%;margin:14px auto 0;
+    background:var(--gold);
+    border-radius:2px;
+  }
+  .gov-meta{
+    background:var(--paper);
+    padding:18px 26px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 20px;
+    font-size:13.5px;
+    border-bottom:1px solid var(--line);
+  }
+  .gov-meta div b{color:var(--indigo);}
+  .gov-card .gov-body{padding:18px 26px 22px; font-size:14px; line-height:1.6; color:var(--ink);}
+  .gov-card .gov-body p{margin:0 0 12px;}
+  .gov-card .min-title{
+    font-weight:700; color:var(--indigo); font-size:13.5px;
+    text-transform:uppercase; letter-spacing:0.03em;
+    margin:18px 0 6px;
+  }
+  .gov-card .min-title:first-child{margin-top:0;}
+  table.exec-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:6px 0 4px;
+    font-size:13.5px;
+  }
+  table.exec-table th{
+    text-align:left;
+    background:var(--indigo);
+    color:var(--paper);
+    padding:9px 12px;
+    font-weight:600;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+  table.exec-table td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--paper-dim);
+  }
+  table.exec-table tr:last-child td{border-bottom:none;}
+  .patron-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--paper-dim);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--indigo);
+    margin:4px 0 2px;
+  }
+  .patron-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--leaf);}
+  .members-grid{
+    columns:2;
+    -webkit-columns:2;
+    column-gap:22px;
+    font-size:13.5px;
+    line-height:1.9;
+  }
+  .members-grid div{break-inside:avoid;}
+  .members-grid .role{color:var(--ink-soft); font-style:italic; font-size:12.5px;}
+  .sign-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:6px;
+  }
+  .sign-box{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .sign-box .role{
+    font-size:11px;text-transform:uppercase;letter-spacing:0.1em;
+    color:var(--terracotta); font-weight:700; margin-bottom:8px;
+  }
+  .sign-box .name{font-weight:600; color:var(--indigo); font-size:14px;}
+
+  /* ---------- Governance sub-nav & letterhead card ---------- */
+  .letterhead-card{
+    background:#ffffff;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    margin-bottom:16px;
+  }
+  .subnav{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .subnav button{
+    flex:1 1 auto;
+    background:rgba(247,241,230,0.9);
+    border:1px solid var(--line);
+    color:var(--indigo);
+    padding:10px 12px;
+    border-radius:9px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:12.5px;
+    cursor:pointer;
+    transition:background .15s;
+    white-space:nowrap;
+  }
+  .subnav button:hover{background:#ffffff;}
+  .subnav button.active{
+    background:var(--indigo);
+    border-color:var(--indigo);
+    color:var(--paper);
+  }
+  .gov-panel{display:none;}
+  .gov-panel.active{display:block;}
+
+  /* ---------- Constitution accordion ---------- */
+  .accordion details{
+    border-bottom:1px solid var(--paper-dim);
+  }
+  .accordion details:last-child{border-bottom:none;}
+  .accordion summary{
+    padding:15px 26px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--indigo);
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .accordion summary::-webkit-details-marker{display:none;}
+  .accordion summary::after{
+    content:"+";
+    font-size:18px;
+    color:var(--terracotta);
+    font-weight:700;
+    margin-left:12px;
+    flex-shrink:0;
+  }
+  .accordion details[open] summary::after{content:"–";}
+  .accordion .acc-body{
+    padding:0 26px 18px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .accordion .acc-body p{margin:0 0 10px;}
+  .accordion .acc-body ul{margin:0 0 10px; padding-left:20px;}
+  .accordion .acc-body li{margin-bottom:6px;}
+  .const-note{
+    padding:16px 26px 22px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    border-top:1px dashed var(--line);
+    margin-top:4px;
+  }
+
+  /* ---------- Fees & resolutions ---------- */
+  .resolution{
+    padding:14px 26px;
+    border-bottom:1px solid var(--paper-dim);
+  }
+  .resolution:last-child{border-bottom:none;}
+  .resolution .rtitle{
+    font-weight:700;
+    color:var(--indigo);
+    font-size:13.5px;
+    margin-bottom:4px;
+  }
+  .resolution .rtext{font-size:13.5px; line-height:1.55; color:var(--ink);}
+  .resolution .rtext b{color:var(--terracotta);}
+  .fee-highlight{
+    margin:18px 26px 0;
+    background:linear-gradient(135deg, var(--leaf), #16532d);
+    color:var(--paper);
+    border-radius:12px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .fee-highlight .ftitle{font-family:'Fraunces',serif; font-size:15px; font-weight:600;}
+  .fee-highlight .famt{font-family:'Fraunces',serif; font-size:22px; font-weight:700; color:var(--gold-light);}
+  table.fee-table{
+    width:calc(100% - 52px);
+    margin:14px 26px 4px;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  table.fee-table th{
+    text-align:left;
+    background:var(--paper-dim);
+    color:var(--indigo);
+    padding:8px 12px;
+    font-weight:700;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    border-bottom:2px solid var(--line);
+  }
+  table.fee-table td{
+    padding:9px 12px;
+    border-bottom:1px solid var(--paper-dim);
+  }
+  table.fee-table tr.total-row td{
+    font-weight:700;
+    color:var(--indigo);
+    border-top:2px solid var(--line);
+    border-bottom:none;
+  }
+  .fee-caption{
+    padding:16px 26px 6px;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--indigo);
+  }
+
+  footer{
+    margin-top:30px;
+    color:rgba(247,241,230,0.55);
+    font-size:12px;
+    text-align:center;
+  }
+
+  @media (max-width:480px){
+    .summary-row{grid-template-columns:1fr 1fr;}
+    .card-body{padding:28px 22px 26px;}
+    .dash-header-body{padding:22px 20px;}
+    .gov-meta{grid-template-columns:1fr;}
+    .members-grid{columns:1;}
+    .sign-row{grid-template-columns:1fr;}
+    .topnav{justify-content:center; text-align:center;}
+    table.fee-table{width:calc(100% - 40px); margin:14px 20px 4px; font-size:12.5px;}
+    .fee-highlight{margin:16px 20px 0;}
+    .resolution, .accordion summary, .accordion .acc-body, .const-note{padding-left:20px; padding-right:20px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topnav">
+    <div class="brandmark">
+      <img class="logo-icon" src="data:image/png;base64,__ICON_B64__" alt="Mwamogesa Konyana logo">
+      <h1>Mwamogesa Konyana<span>Self Help Group &middot; Burial Welfare Fund</span></h1>
+    </div>
+    <div class="nav-links">
+      <button id="navLogin" class="active" onclick="showView('login')">Member Login</button>
+      <button id="navGov" onclick="showView('gov')">Constitution &amp; Leadership</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginView" class="card">
+    <div class="weave"></div>
+    <div class="card-body">
+      <p class="eyebrow">Member Sign In</p>
+      <h2>Karibu, Member</h2>
+      <p class="sub">Enter your full name exactly as registered with the group, and your password, to view your contribution record.</p>
+
+      <div id="errorBox" class="error-msg"></div>
+
+      <div class="field">
+        <label for="fullName">Full Name (First, Middle &amp; Last)</label>
+        <input type="text" id="fullName" placeholder="e.g. Jared Owako Manwa" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <button class="btn" onclick="attemptLogin()">Sign In</button>
+
+      <p class="hint">Account No. 863712 &middot; Business No. 400200. Your default password is your two‑digit registration number (e.g. member No. 7 → <strong>07</strong>) unless you've changed it. Forgotten yours? See the group treasurer.<br><br>New here? <button class="link" onclick="showView('gov')">Read the group's constitution &amp; meet the leadership</button>.</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard">
+    <div class="dash-header">
+      <div class="weave"></div>
+      <div class="dash-header-body">
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">Member No. <span id="regNoLabel"></span></p>
+          <h2 id="memberNameLabel"></h2>
+          <p class="meta">Mwamogesa Konyana Self Help Group &middot; Acc. 863712</p>
+        </div>
+        <button class="logout-btn" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="stat">
+        <div class="num" id="totalPaid">0</div>
+        <div class="lbl">Total Contributed (KES)</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="roundsPaid">0</div>
+        <div class="lbl">Rounds Paid</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="roundsPending">0</div>
+        <div class="lbl">Rounds Pending</div>
+      </div>
+    </div>
+
+    <div class="rounds-card">
+      <h3>Contribution by Burial Round</h3>
+      <div id="roundsList"></div>
+    </div>
+  </div>
+
+  <!-- GOVERNANCE / CONSTITUTION -->
+  <div id="governanceView">
+
+    <div class="letterhead-card">
+      <div class="letterhead">
+        <img src="data:image/jpeg;base64,__LOCKUP_B64__" alt="Mwamogesa Konyana Self Help Group">
+        <div class="rule"></div>
+      </div>
+    </div>
+
+    <div class="subnav">
+      <button id="subLeadership" class="active" onclick="showGovTab('leadership')">Leadership &amp; Minutes</button>
+      <button id="subConstitution" onclick="showGovTab('constitution')">Full Constitution</button>
+      <button id="subFees" onclick="showGovTab('fees')">Fees &amp; Resolutions</button>
+    </div>
+
+    <!-- PANEL 1: LEADERSHIP & MINUTES (AGM Oct 2025) -->
+    <div id="govLeadership" class="gov-panel gov-card active">
+      <h3 style="border-bottom:none; padding-bottom:0;">Annual General Meeting Minutes &mdash; October 2025</h3>
+      <div class="gov-meta">
+        <div><b>Date:</b> 20th October 2025</div>
+        <div><b>Time:</b> 10:00 AM</div>
+        <div><b>Venue:</b> Birongo Grounds (Opposite Tracer Preparatory)</div>
+        <div><b>Account No.</b> 863712 &middot; <b>Business No.</b> 400200</div>
+      </div>
+      <div class="gov-body">
+        <p>The meeting was officially called to order at 10:00 AM, opening with a word of prayer led by Anyona Opande Cliff. Opening remarks were delivered by Jared Gwako Manwa, who welcomed all members present to the Annual General Meeting.</p>
+
+        <div class="min-title">Executive Committee (Elected 2025)</div>
+        <table class="exec-table">
+          <tr><th>Position</th><th>Name</th></tr>
+          <tr><td>Chairperson</td><td>Jared Manwa Gwako</td></tr>
+          <tr><td>Vice Chairperson</td><td>Zachariah Oriku Nyangwara</td></tr>
+          <tr><td>Treasurer</td><td>George Ondara</td></tr>
+          <tr><td>Secretary</td><td>Ishmael Ombati Mekenye</td></tr>
+          <tr><td>Vice Secretary</td><td>Anyona Opande Cliff</td></tr>
+          <tr><td>Organizing Secretary</td><td>Christopher Omurwa Orenge</td></tr>
+          <tr><td>Women Representative</td><td>Elizabeth Mokami Mose</td></tr>
+        </table>
+        <p style="font-size:12.5px; color:var(--ink-soft);">Elections were overseen by officials from the Department of Social Services. The newly elected leaders were duly sworn in and assumed office with immediate effect. (Identification numbers on file with the group secretary are omitted here for members' privacy.)</p>
+
+        <div class="min-title">Group Patron</div>
+        <div class="patron-badge"><span class="dot"></span> Hon. Joshua Orina Obegi</div>
+        <p>Unanimously endorsed to provide guidance, advocacy and strategic direction &mdash; proposed by the chairperson, seconded by the vice chairperson, and affirmed by all members present without objection.</p>
+
+        <div class="min-title">Key Resolutions (Oct 2025)</div>
+        <p><b>Financial statement</b> &mdash; presented by Treasurer George Ondara, covering contributions, operational balances and expenditure to date; adopted on proposal by Jared Gwako Manwa, seconded by the general membership.</p>
+        <p><b>Constitution review</b> &mdash; existing constitution reviewed and amended to align with current operational requirements and member welfare objectives; amendments carried by members present.</p>
+        <p><b>Group onboarding</b> &mdash; leadership to ensure all active participants are fully registered, with procedures laid out by the Organizing Secretary for integrating incoming members.</p>
+        <p><b>Certificate replacement</b> &mdash; executive committee to fast-track certificate replacement in compliance with the Community Groups Registration Act No. 30 of 2022, for submission to the relevant social services offices.</p>
+        <p><b>A.O.B</b> &mdash; members discussed community engagement strategies and mutual support systems for families during times of bereavement and social events. Meeting adjourned with a closing prayer.</p>
+
+        <div class="min-title">Members Present</div>
+        <div class="members-grid">
+          <div>1. Jared Gwako Manwa <span class="role">— Chairman</span></div>
+          <div>2. Zacharia Oriku Nyangwara <span class="role">— Vice-Chairman</span></div>
+          <div>3. George Ondara <span class="role">— Treasurer</span></div>
+          <div>4. Ishmael Ombati Mekenye <span class="role">— Secretary</span></div>
+          <div>5. Anyona Opande Cliff <span class="role">— Asst. Secretary</span></div>
+          <div>6. Christopher Orenge Omurwa <span class="role">— Organizing Sec.</span></div>
+          <div>7. Elizabeth Mokami Mose <span class="role">— Women Rep.</span></div>
+          <div>8. Esther Ongweti <span class="role">— Member</span></div>
+          <div>9. George Mogesa <span class="role">— Member</span></div>
+          <div>10. Geoffrey Onchari <span class="role">— Member</span></div>
+          <div>11. Derrick Sira <span class="role">— Member</span></div>
+          <div>12. Stephen Omurwa <span class="role">— Member</span></div>
+          <div>13. Tom Machogu <span class="role">— Member</span></div>
+          <div>14. Geoffrey Ratemo <span class="role">— Member</span></div>
+          <div>15. Peter Matoke <span class="role">— Member</span></div>
+          <div>16. Simeon Mogere <span class="role">— Member</span></div>
+          <div>17. Agnes Omurwa <span class="role">— Member</span></div>
+          <div>18. Jason Nyangaresi <span class="role">— Member</span></div>
+          <div>19. Peter Mogere <span class="role">— Member</span></div>
+          <div>20. Caleb Nyakundi <span class="role">— Member</span></div>
+        </div>
+
+        <div class="min-title">Signed &amp; Approved</div>
+        <p style="font-size:13px; margin-bottom:10px;">These minutes have been read, confirmed as a true record of the proceedings, and adopted by the executive officials.</p>
+        <div class="sign-row">
+          <div class="sign-box">
+            <div class="role">Chairman</div>
+            <div class="name">Jared Gwako Manwa</div>
+          </div>
+          <div class="sign-box">
+            <div class="role">Secretary</div>
+            <div class="name">Ishmael Ombati Mekenye</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: FULL CONSTITUTION -->
+    <div id="govConstitution" class="gov-panel gov-card">
+      <h3 style="border-bottom:none; padding-bottom:0;">Mwamogesa Konyana Self Help Group &mdash; Constitution 2026</h3>
+      <div class="gov-meta" style="grid-template-columns:1fr;">
+        <div>Adopted unanimously at the Annual General Meeting held <b>19th August 2026</b>, Birongo Grounds. Registered address: <b>P.O Box 3238-40200, Kisii</b>. Governed under the laws of Kenya, including the Societies Act (Cap 108).</div>
+      </div>
+      <div class="accordion">
+        <details open>
+          <summary>Section A &mdash; Preliminary Provisions</summary>
+          <div class="acc-body">
+            <p><b>1. Establishment &amp; Location</b> &mdash; Mwamogesa Konyana Self Help Group is a non-political, non-sectarian, voluntary self-help group located in Mwamogesa Village, Daraja Mbili Sub-Location, Kiamwasi Location, Kitutu Central Ward, Kisii County, near Daraja Mbili Market.</p>
+            <p><b>2. Address</b> &mdash; P.O Box 3238-40200, Kisii.</p>
+            <p><b>3. Legal Compliance</b> &mdash; The group operates in accordance with the laws of Kenya, including the Societies Act (Cap 108) and any other relevant legislation governing community-based organizations.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section B &mdash; Purpose &amp; Objectives</summary>
+          <div class="acc-body">
+            <p><b>4. Vision</b> &mdash; To create an enabling environment for enhancing poverty eradication through education and business, aimed at improving the living standards of people within the area of operation.</p>
+            <p><b>5. Mission</b> &mdash; To provide health care support for the aged and persons with disabilities, and to improve the educational and economic status of members and the community.</p>
+            <p><b>6. Core Objectives</b></p>
+            <ul>
+              <li>Provide health care support for the aged and persons with disabilities.</li>
+              <li>Promote educational advancement and economic empowerment among members.</li>
+              <li>Foster financial, social, emotional, mental and spiritual support among members.</li>
+              <li>Undertake community development projects, including but not limited to funeral support.</li>
+              <li>Facilitate savings and credit activities (merry-go-round) for members.</li>
+              <li>Engage in any lawful activities that promote the welfare of members and the community.</li>
+            </ul>
+            <p><b>7. Group Activities</b> &mdash; Community projects (including funeral support); merry-go-round (savings and credit rotations); any other lawful activities approved by the members.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section C &mdash; Membership</summary>
+          <div class="acc-body">
+            <p><b>8. Eligible Membership</b> &mdash; An individual must: be 18 years or above and submit a copy of their National ID; come from within the area of operation; be of sound mind and good character; pay a non-refundable registration fee of <b>KSh 6,000</b>; pay an annual subscription fee of <b>KSh 200</b>. Members above 70 years may produce their ID to be exempted from regular contributions, though voluntary contributions are welcome.</p>
+            <p><b>9. Nature of Membership</b> &mdash; Open to all who meet the eligibility criteria, without discrimination based on tribe, religion, gender, or political affiliation.</p>
+            <p><b>10. Rights of a Member</b> &mdash; Give their opinion in a meeting; vote in group elections and on key resolutions; access information about the group's financial status from the executive committee.</p>
+            <p><b>11. Duties of a Member</b> &mdash; Pay subscriptions, contributions and fees as required; participate actively in group activities and meetings; abide by this constitution and any group regulations; promote the welfare and objectives of the group; treat fellow members with dignity and respect; report any misuse of group funds or resources to the executive committee.</p>
+            <p><b>12. Beneficiaries</b> &mdash; Welfare programs (funeral contributions, emergency assistance, merry-go-round benefits) extend strictly to: <b>principal contributors</b> with a nil balance; <b>spouses</b> of principal contributors (nil balance); <b>children</b> under 18 of principal contributors (nil balance); <b>college/university students</b> aged 18&ndash;24 with a valid student ID (nil balance); and <b>members above 70</b> who have an actively contributing son or daughter in the group.</p>
+            <p><b>13. Termination of Membership</b> &mdash; Through voluntary resignation (3 months' written notice to the Secretary, debts cleared, property returned); expulsion for gross misconduct (with notice and a hearing by the disciplinary committee); death of a member; or automatic termination after failure to contribute for 3 consecutive scheduled periods without a valid, committee-accepted reason.</p>
+            <p><b>14. Discipline of Members</b> &mdash; A Disciplinary Committee of 3&ndash;5 members handles offences including late-coming, absenteeism, drunkenness, disturbance, abusive language and gross misconduct. Penalties are determined by the committee and ratified by the executive.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section D &mdash; Office Bearers &amp; Governance</summary>
+          <div class="acc-body">
+            <p><b>15. Office Bearers</b> &mdash; Chairperson, Vice Chairperson, Secretary, Vice Secretary, Treasurer, Female Representative, Organizing Secretary, and Patron (positions may be combined or expanded as needed).</p>
+            <p><b>16. Elections</b> &mdash; Notice given 2 weeks to 1 month in advance to the Social Development Office and all members; supervised by the relevant authority; voting method agreed by members (secret ballot, raised hands, or mlolongo); term of office is 2 years, with re-election possible based on performance.</p>
+            <p><b>Voting Eligibility</b> &mdash; Only active members with nil balances may vote; voters must present their ID and be physically present; a two-thirds quorum of members is required for elections to take place.</p>
+            <p><b>17. Removal of Office Bearers</b> &mdash; Through voluntary resignation (14 days' written notice); death; expiry of term; imprisonment exceeding 3 months; physical or mental incapacity; or misconduct including embezzlement, gross constitutional violation, criminal conviction, or unethical practices that bring the group into disrepute.</p>
+            <p><b>18. Qualifications for Office Bearers</b> &mdash; Must be an active member with a nil balance; literate (especially the Secretary and Treasurer); hold a valid National ID; and have a clean record with no criminal convictions.</p>
+            <p><b>19. Roles &amp; Responsibilities of Office Bearers</b></p>
+            <ul>
+              <li><b>Chairperson</b> &mdash; chairs all group and executive meetings; invites members through the Secretary; serves as a bank signatory; provides general guidelines for the group's affairs; serves as official spokesperson.</li>
+              <li><b>Vice Chairperson</b> &mdash; acts as Chairperson in their absence; performs duties delegated by the Chairperson.</li>
+              <li><b>Secretary</b> &mdash; keeps and records meeting minutes; organizes meeting venues; custodian of all non-financial records (excluding cash); serves as a bank signatory; handles official correspondence; custodian of the group assets register.</li>
+              <li><b>Vice Secretary</b> &mdash; assists the Secretary in their duties; acts as Secretary in their absence.</li>
+              <li><b>Treasurer</b> &mdash; receives all money from group activities; custodian of all financial records; serves as a bank signatory; provides financial reports and audited accounts at the AGM.</li>
+              <li><b>Organizing Secretary</b> &mdash; coordinates group activities and events; mobilizes members for meetings and activities.</li>
+              <li><b>Male/Female Representatives</b> &mdash; represent the gender interests of the group; ensure gender balance in decision-making.</li>
+              <li><b>Patron</b> &mdash; provides guidance and oversight; acts as an advisor to the executive committee; shall not be a voting member of the executive committee.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Section E &mdash; Financial Management</summary>
+          <div class="acc-body">
+            <p><b>20. Sources of Group Funds</b> &mdash; Member registration and annual subscription fees; donations from well-wishers and grants from donors; fundraising drives; investments and income-generating activities.</p>
+            <p><b>21. Group Funds Management</b> &mdash; The group maintains an operational bank account at a reputable bank; three (3) signatories are appointed (Chairperson, Secretary, Treasurer); any withdrawal requires a minimum of two (2) signatures, one of whom must be either the Chairperson or the Treasurer; funds are utilized only on ventures agreed upon by the executive committee and approved by members in a meeting, with decisions minuted and signed.</p>
+            <p><b>22. Financial Controls &amp; Approvals</b> &mdash; The financial year runs 1st January to 31st December. An annual budget is prepared and approved at the AGM. Expenditure below KSh 5,000 may be approved by the Treasurer and Chairperson. Expenditure between KSh 5,001 and KSh 20,000 requires executive committee approval (minuted). Any expenditure exceeding KSh 20,000 requires full member approval at a General Meeting. A petty cash float not exceeding KSh 5,000 is maintained by the Treasurer. Audited accounts are presented at the AGM.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section F &mdash; Meetings</summary>
+          <div class="acc-body">
+            <p><b>23. Types of Meetings</b></p>
+            <ul>
+              <li><b>Annual General Meeting (AGM)</b> &mdash; held once a year; notice with the annual statement of account and agenda sent at least 21 days before the date; quorum: 50% of registered members.</li>
+              <li><b>Regular Meetings</b> &mdash; held to facilitate group activities (merry-go-rounds, funerals); quorum: 30% of registered members.</li>
+              <li><b>Special General Meetings</b> &mdash; called by 7 days' notice to deliberate on urgent matters (e.g. use of funds).</li>
+              <li><b>Executive Committee Meetings</b> &mdash; held as needed to discuss group affairs; quorum: 50% of executive members.</li>
+            </ul>
+            <p><b>24. Meeting Procedures</b> &mdash; All meetings are chaired by the Chairperson or Vice Chairperson. Decisions are made by simple majority vote unless otherwise specified; the Chairperson has a casting vote in case of a tie. Minutes are recorded, confirmed at the next meeting, and signed by the Chairperson and Secretary.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section G &mdash; Records &amp; Assets</summary>
+          <div class="acc-body">
+            <p><b>25. Financial Records</b> &mdash; Receipt book, order book, invoice book, cash book, petty cash voucher, and bank transaction files.</p>
+            <p><b>26. Non-Financial Records</b> &mdash; Minutes of meetings, constitution, members register, visitors book, strategic plan, cards, and general correspondence files.</p>
+            <p><b>27. Group Assets</b> &mdash; The group maintains a physical office within the area of operation. A Group Assets Register is kept by the Secretary (description, acquisition date, purchase price, condition, estimated value), with an annual stocktaking. A Finance and Procurement Committee oversees purchases; a Disposal and Sharing Committee oversees the sharing and disposal of assets.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section H &mdash; Dispute Resolution</summary>
+          <div class="acc-body">
+            <p><b>28. Dispute Resolution Procedure</b> &mdash; Any dispute is first referred to the Dispute Resolution Committee appointed by the group, which has 14 days to mediate and report back. If mediation fails, the matter is referred to the Executive Committee. If still unresolved, it is escalated to the Social Development Office, Department of Social Services, or to a court of law as a last resort. No member shall seek external intervention without exhausting internal mechanisms. A member aggrieved by a decision may appeal to the next General Meeting, whose decision shall be final.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section I &mdash; Amendments, Dissolution &amp; Indemnity</summary>
+          <div class="acc-body">
+            <p><b>29. Amendment of the Constitution</b> &mdash; Proposed amendments must be submitted in writing to the Secretary at least 21 days before the meeting. A two-thirds (2/3) quorum of members is required for amendment discussions. The amendment must be approved and endorsed for adoption, then submitted to the Social Development Officer for filing.</p>
+            <p><b>30. Dissolution</b> &mdash; The group may be dissolved by a resolution passed by a 75% majority of all members at a Special General Meeting called for that purpose. Upon dissolution, all debts and obligations are settled first. Remaining assets are disposed of to a registered community-based organization with similar objectives &mdash; no assets are distributed to individual members. The dissolution is registered with the relevant government authority.</p>
+            <p><b>31. Indemnity</b> &mdash; An indemnity/acceptance form is signed by the elected executive and copied to the Social Development Officer.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Section J &mdash; Commitment &amp; Effective Date</summary>
+          <div class="acc-body">
+            <p><b>32. Commitment</b> &mdash; All members shall sign this constitution to confirm that they have read, contributed to, and fully understood the provisions herein. By signing, members commit to abide by this constitution and any lawful regulations passed by the group.</p>
+            <p><b>33. Effective Date</b> &mdash; This constitution takes effect immediately upon adoption by the members and registration with the relevant authorities.</p>
+          </div>
+        </details>
+      </div>
+      <div class="const-note">Adopted unanimously at the AGM of 19th August 2026 (see Resolution 1 under "Fees &amp; Resolutions"). The full signed copy &mdash; with the attached list of members' full names, ID numbers and signatures &mdash; is held by the Secretary.</div>
+    </div>
+
+    <!-- PANEL 3: FEES & LATEST RESOLUTIONS -->
+    <div id="govFees" class="gov-panel gov-card">
+      <h3 style="border-bottom:none; padding-bottom:0;">Fees &amp; Latest AGM Resolutions</h3>
+      <div class="gov-meta" style="grid-template-columns:1fr;">
+        <div>From the Report of the Annual General Meeting held <b>19th August 2026</b>, Birongo Grounds &mdash; as reported by the Secretary on 20th August 2026.</div>
+      </div>
+
+      <div class="fee-caption">New Member Registration &mdash; What Your Fee Covers</div>
+      <div class="fee-highlight">
+        <div class="ftitle">Total Registration Fee</div>
+        <div class="famt">KSh 6,000</div>
+      </div>
+      <table class="fee-table">
+        <tr><th>Item</th><th>Amount (KSh)</th></tr>
+        <tr><td>Tents</td><td>3,500</td></tr>
+        <tr><td>Chairs</td><td>1,000</td></tr>
+        <tr><td>PA System</td><td>1,000</td></tr>
+        <tr><td>Registration</td><td>500</td></tr>
+        <tr class="total-row"><td>Total</td><td>6,000</td></tr>
+      </table>
+
+      <div class="fee-caption">Annual Fees &mdash; All Members</div>
+      <table class="fee-table">
+        <tr><th>Item</th><th>Amount (KSh)</th></tr>
+        <tr><td>Annual Subscription Fee</td><td>200</td></tr>
+        <tr><td>Rent Annual Levy</td><td>200</td></tr>
+      </table>
+      <p style="padding:10px 26px 4px; font-size:12.5px; color:var(--ink-soft);">These figures reflect Resolutions 3, 4 and 6 below. New members should budget for the full KSh 6,000 registration fee; all members (new and existing) pay the KSh 200 + KSh 200 annual fees each year.</p>
+
+      <div class="fee-caption" style="margin-top:6px;">Key Resolutions &mdash; 19th August 2026 AGM</div>
+      <div class="resolution">
+        <div class="rtitle">1. Adoption of the New Constitution</div>
+        <div class="rtext">The proposed new constitution was presented, deliberated upon, and <b>unanimously adopted</b> by members present. It took immediate effect as the group's governing document.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">2. New Group Project Contribution</div>
+        <div class="rtext">Each member shall contribute a one-time amount of <b>KSh 1,000</b> to raise capital for a new group project.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">3. Annual Subscription Fee</div>
+        <div class="rtext">An annual subscription fee of <b>KSh 200</b> per member for 2026, to facilitate the procurement and processing of official membership cards.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">4. Office &amp; Equipment Store Rent</div>
+        <div class="rtext">A further <b>KSh 200</b> per member to cover rent and maintenance for the group's office and equipment store.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">5. Discontinuation of Roadside Contributions</div>
+        <div class="rtext">Effective 18th August 2026, roadside welfare contributions (commonly known as <i>mchango</i>) have been officially discontinued. Members are no longer required to make these contributions.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">6. Registration Fee Adjustment</div>
+        <div class="rtext">The group registration fee was revised upward from KSh 2,600 to <b>KSh 6,000</b>, applying to all new members joining from now on.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">7. Management of Arrears</div>
+        <div class="rtext">Members with outstanding balances incurred before 18th August 2026 will not be eligible for welfare support (bereavement or emergency) until their accounts are fully cleared. A grace period has been granted to settle these balances.</div>
+      </div>
+      <div class="resolution">
+        <div class="rtitle">8. Procurement of Smartphone &amp; SIM Card</div>
+        <div class="rtext">The group agreed to purchase a dedicated smartphone and SIM card, registered in the group's name, for official communication and storing group data.</div>
+      </div>
+
+      <div class="min-title" style="padding:0 26px; margin-top:18px;">Adoption &amp; Sign-Off</div>
+      <p style="padding:0 26px; font-size:13px;">Moved by <b>Jared Gwako</b>; seconded by <b>Elvis Omeka</b>. The resolutions were carried unanimously.</p>
+      <div class="sign-row" style="margin:6px 26px 22px;">
+        <div class="sign-box">
+          <div class="role">Chairman</div>
+          <div class="name">Jared Gwako</div>
+        </div>
+        <div class="sign-box">
+          <div class="role">Secretary</div>
+          <div class="name">Ishmael Ombati</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Every contribution honours a member of the Mwamogesa Konyana family.</footer>
+
+<script>
+  // ---- ROUNDS (each round is named for the member it was collected in support of) ----
+  const ROUNDS = ["Maria Med","Amos","Tom","Josiah","Onyancha","James","Sabina","Osamo","William","Dickson","Agnes","Ruth","Vincent","Andrew"];
+
+  // Standard contribution patterns seen across the register
+  const STANDARD = [300,300,300,400,400,400,400,400,400,400,400,400,400,400];
+  const LOW      = [200,200,300,300,300,300,300,300,300,300,300,300,300,300];
+  const NEW_MEMBER = [null,null,null,null,null,null,400,400,400,400,400,400,400,400];
+
+  // ---- MEMBERS (as registered, Reg No. 1–43) ----
+  // Password defaults to the 2-digit registration number, e.g. "01".
+  const MEMBERS = [
+    { reg:1,  name:"Hon Joshua Obina Obegi",          c:NEW_MEMBER },
+    { reg:2,  name:"Jared Owako Manwa",                c:STANDARD },
+    { reg:3,  name:"Zacharia Obiku Nyangwara",         c:STANDARD },
+    { reg:4,  name:"George Ondara",                    c:STANDARD },
+    { reg:5,  name:"Ishmael Ombati Mekenye",           c:STANDARD },
+    { reg:6,  name:"Anyona Opande Cliff",               c:STANDARD },
+    { reg:7,  name:"Christopher Omurwa Orenge",        c:STANDARD },
+    { reg:8,  name:"Elizabeth Mose Nyamokami",         c:[0,300,300,400,400,400,400,400,400,400,400,400,400,400] },
+    { reg:9,  name:"Alex Mose",                         c:[300,300,0,400,400,400,400,0,400,0,400,400,0,0] },
+    { reg:10, name:"Barnabas Nyagaka Motari",          c:STANDARD },
+    { reg:11, name:"Beatrice Nyanganyi Orenge",        c:STANDARD },
+    { reg:12, name:"Bernardine Nyamoti",                c:[200,200,300,300,300,300,300,300,300,300,300,300,300,0] },
+    { reg:13, name:"Benson Barongo",                    c:STANDARD },
+    { reg:14, name:"Caroline Machogu",                  c:STANDARD },
+    { reg:15, name:"Charles Moimanyi Ongubo",          c:STANDARD },
+    { reg:16, name:"Charles Mose",                      c:STANDARD },
+    { reg:17, name:"Daniel O. Omurwa",                  c:STANDARD },
+    { reg:18, name:"Dennis Atisi",                      c:STANDARD },
+    { reg:19, name:"Hon. Dennis Nyangwara",            c:STANDARD },
+    { reg:20, name:"Dominic Nyangaresi Ngoko",         c:STANDARD },
+    { reg:21, name:"Elvis Memba Omeka",                 c:STANDARD },
+    { reg:22, name:"Enock Oriambe",                     c:STANDARD },
+    { reg:23, name:"Erick Ongeri Nyagaka",             c:STANDARD },
+    { reg:24, name:"Ernest Matara Mochumbe",           c:STANDARD },
+    { reg:25, name:"Francis Obae Owako",                c:STANDARD },
+    { reg:26, name:"Gideon Nyambati",                   c:STANDARD },
+    { reg:27, name:"Gideon Ombori",                     c:STANDARD },
+    { reg:28, name:"Isaac Bisonga",                     c:STANDARD },
+    { reg:29, name:"Isaac Ogoti Osoro",                 c:STANDARD },
+    { reg:30, name:"Jackline Nyabeta Miraka",          c:STANDARD },
+    { reg:31, name:"Jackson Orenge Ombati",            c:STANDARD },
+    { reg:32, name:"Jane Kemunto Nyamochega",          c:STANDARD },
+    { reg:33, name:"Jeremiah Gichana Mauya",           c:STANDARD },
+    { reg:34, name:"Job Onseka",                        c:STANDARD },
+    { reg:35, name:"John Areri",                        c:STANDARD },
+    { reg:36, name:"Jones Manwa",                       c:STANDARD },
+    { reg:37, name:"Josephine Kemunto Mosirigwa",      c:LOW },
+    { reg:38, name:"Joyce Nyaboke Motende",            c:[200,200,300,300,300,300,300,300,300,300,300,300,300,0] },
+    { reg:39, name:"Joyce Ombori",                      c:LOW },
+    { reg:40, name:"Justus Ongesa Machogu",            c:STANDARD },
+    { reg:41, name:"Manwa Ndege",                       c:STANDARD },
+    { reg:42, name:"Nickson Mobutu Ontweka",           c:STANDARD },
+    { reg:43, name:"Nicodemus Osiago Okeyo",           c:STANDARD },
+  ];
+
+  function normalize(s){
+    return s.trim().toLowerCase().replace(/\s+/g,' ');
+  }
+
+  function showView(view){
+    document.getElementById('loginView').style.display = view === 'login' ? 'block' : 'none';
+    document.getElementById('governanceView').style.display = view === 'gov' ? 'block' : 'none';
+    if(view !== 'dashboard'){
+      document.getElementById('dashboard').style.display = 'none';
+    }
+    document.getElementById('navLogin').classList.toggle('active', view === 'login');
+    document.getElementById('navGov').classList.toggle('active', view === 'gov');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function attemptLogin(){
+    const nameInput = document.getElementById('fullName').value;
+    const passInput = document.getElementById('password').value;
+    const errorBox = document.getElementById('errorBox');
+    errorBox.classList.remove('show');
+
+    if(!nameInput.trim() || !passInput.trim()){
+      errorBox.textContent = "Please enter both your full name and password.";
+      errorBox.classList.add('show');
+      return;
+    }
+
+    const target = normalize(nameInput);
+    const member = MEMBERS.find(m => normalize(m.name) === target);
+
+    if(!member){
+      errorBox.textContent = "We couldn't find that name on the register. Please enter your three full names exactly as recorded with the group.";
+      errorBox.classList.add('show');
+      return;
+    }
+
+    const expectedPassword = String(member.reg).padStart(2,'0');
+    if(passInput !== expectedPassword){
+      errorBox.textContent = "Incorrect password for this member.";
+      errorBox.classList.add('show');
+      return;
+    }
+
+    showDashboard(member);
+  }
+
+  function showDashboard(member){
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('governanceView').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    document.getElementById('navLogin').classList.remove('active');
+    document.getElementById('navGov').classList.remove('active');
+    document.getElementById('memberNameLabel').textContent = member.name;
+    document.getElementById('regNoLabel').textContent = String(member.reg).padStart(2,'0');
+
+    let total = 0, paidCount = 0, pendingCount = 0;
+    const list = document.getElementById('roundsList');
+    list.innerHTML = '';
+
+    ROUNDS.forEach((roundName, i) => {
+      const amt = member.c[i];
+      const row = document.createElement('div');
+      row.className = 'round-item';
+
+      const left = document.createElement('div');
+      left.className = 'rname';
+      left.innerHTML = '<span class="dot"></span>' + roundName;
+
+      const right = document.createElement('div');
+      if(amt === null){
+        right.className = 'ramt pending';
+        right.textContent = 'Not yet due';
+        pendingCount++;
+      } else if(amt === 0){
+        right.className = 'ramt zero';
+        right.textContent = 'KES 0';
+        pendingCount++;
+      } else {
+        right.className = 'ramt';
+        right.textContent = 'KES ' + amt.toLocaleString();
+        total += amt;
+        paidCount++;
+      }
+
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    });
+
+    document.getElementById('totalPaid').textContent = 'KES ' + total.toLocaleString();
+    document.getElementById('roundsPaid').textContent = paidCount;
+    document.getElementById('roundsPending').textContent = pendingCount;
+  }
+
+  function logout(){
+    document.getElementById('fullName').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('errorBox').classList.remove('show');
+    showView('login');
+  }
+
+  document.getElementById('password').addEventListener('keydown', function(e){
+    if(e.key === 'Enter') attemptLogin();
+  });
+</script>
+
+</body>
+</html>
